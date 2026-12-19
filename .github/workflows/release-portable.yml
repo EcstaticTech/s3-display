@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   build-firmware:
@@ -135,3 +136,8 @@ jobs:
           tag_name: ${{ needs.build-firmware.outputs.tag }}
           generate_release_notes: true
           files: release-assets/*
+
+      - name: Trigger GitHub Pages deploy to sync /flash/ binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main || true

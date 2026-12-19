@@ -152,7 +152,7 @@ void netTask(void*) {
         } else if (command == NetCommand::OTA) {
           statusBanner = "Checking OTA...";
           statusBanner = net.checkAndApplyOta(
-              nvsConfig.get().otaManifestUrl.c_str(), FW_VERSION, &nvsConfig);
+              nvsConfig.otaUrl().c_str(), FW_VERSION, &nvsConfig);
         } else if (command == NetCommand::BOOT_ACTION) {
           CardConfig& cur = registry.activeCard();
           if (cur.actionUrl.length() > 0) {

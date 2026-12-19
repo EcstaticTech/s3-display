@@ -200,9 +200,29 @@ def build_manifests(
     flash_out_path = out_dir / "manifest.json"
     flash_out_path.write_text(json.dumps(flash_manifest, indent=2) + "\n", encoding="utf-8")
 
+    # Same-origin relative paths for GitHub Pages to avoid cross-origin CORS blocks on ESP Web Tools.
+    pages_flash_manifest = {
+        "name": "ronlab-display (portable)",
+        "version": version,
+        "home_assistant_domain": "ronlab_display",
+        "new_install_prompt_erase": False,
+        "builds": [
+            {
+                "chipFamily": "ESP32-S3",
+                "parts": [
+                    {"path": "./bootloader.bin", "offset": OFFSETS["bootloader.bin"]},
+                    {"path": "./partitions.bin", "offset": OFFSETS["partitions.bin"]},
+                    {"path": "./boot_app0.bin", "offset": OFFSETS["boot_app0.bin"]},
+                    {"path": f"./{fw_name}", "offset": OFFSETS["firmware.bin"]},
+                    {"path": f"./{fs_name}", "offset": OFFSETS["littlefs.bin"]},
+                ],
+            }
+        ],
+    }
+
     if update_pages_manifest:
         PAGES_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-        PAGES_MANIFEST.write_text(json.dumps(flash_manifest, indent=2) + "\n", encoding="utf-8")
+        PAGES_MANIFEST.write_text(json.dumps(pages_flash_manifest, indent=2) + "\n", encoding="utf-8")
         print(f"Updated {PAGES_MANIFEST.relative_to(PROJECT_ROOT)}")
 
     return ota_manifest
@@ -274,7 +294,7 @@ def write_checksums(out_dir: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag", help="Release tag (e.g. v0.2.1)")
-    parser.add_argument("--repo", default="EcstaticTech/ronlab-display", help="GitHub owner/repo")
+    parser.add_argument("--repo", default="EcstaticTech/s3-display", help="GitHub owner/repo")
     parser.add_argument("--out-dir", default="dist/portable-release", help="Output artifact directory")
     parser.add_argument("--skip-build", action="store_true", help="Reuse existing .pio/build/portable binaries")
     parser.add_argument("--skip-companion", action="store_true", help="Skip PyInstaller companion packaging")

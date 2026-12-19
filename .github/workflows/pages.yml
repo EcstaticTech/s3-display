@@ -27,11 +27,62 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Stage static site and latest release flasher binaries (same-origin)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r docs/. _site/
+          mkdir -p _site/flash
+
+          if gh release view --json tagName >/dev/null 2>&1; then
+            TAG="$(gh release view --json tagName --jq '.tagName')"
+            VER="${TAG#v}"
+            echo "Staging release assets from ${TAG} into _site/flash/..."
+            gh release download "${TAG}" \
+              --dir _site/flash \
+              --pattern "*.bin" \
+              --pattern "ota-manifest.json" \
+              --clobber
+
+            if [ -f _site/flash/ota-manifest.json ]; then
+              cp _site/flash/ota-manifest.json _site/ota-manifest.json
+            fi
+
+            FW_FILE="$(basename "$(ls _site/flash/ronlab-display-portable-fw-*.bin | head -n 1)")"
+            FS_FILE="$(basename "$(ls _site/flash/ronlab-display-portable-fs-*.bin | head -n 1)")"
+
+            cat > _site/flash/manifest.json <<EOF
+          {
+            "name": "ronlab-display (portable)",
+            "version": "${VER}",
+            "home_assistant_domain": "ronlab_display",
+            "new_install_prompt_erase": false,
+            "builds": [
+              {
+                "chipFamily": "ESP32-S3",
+                "parts": [
+                  { "path": "./bootloader.bin", "offset": 0 },
+                  { "path": "./partitions.bin", "offset": 32768 },
+                  { "path": "./boot_app0.bin", "offset": 57344 },
+                  { "path": "./${FW_FILE}", "offset": 65536 },
+                  { "path": "./${FS_FILE}", "offset": 13172736 }
+                ]
+              }
+            ]
+          }
+          EOF
+            echo "Staged same-origin /flash/manifest.json for ${TAG} (${FW_FILE}, ${FS_FILE})."
+          else
+            echo "::warning::No published GitHub Release found yet; deploying static docs/ without flasher binaries."
+          fi
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4

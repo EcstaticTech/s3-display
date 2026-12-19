@@ -33,3 +33,9 @@
 #define FW_PROFILE_NAME "homelab"
 #endif
 #endif
+
+#if defined(PROFILE_PORTABLE)
+#ifndef DEFAULT_PORTABLE_OTA_URL
+#define DEFAULT_PORTABLE_OTA_URL "https://github.com/EcstaticTech/s3-display/releases/latest/download/ota-manifest.json"
+#endif
+#endif

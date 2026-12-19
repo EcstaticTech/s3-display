@@ -17,6 +17,9 @@ void NvsConfigStore::loadFallbacks() {
 #ifdef OTA_MANIFEST_URL
   if (_cfg.otaManifestUrl.length() == 0) _cfg.otaManifestUrl = OTA_MANIFEST_URL;
 #endif
+#if defined(PROFILE_PORTABLE) && defined(DEFAULT_PORTABLE_OTA_URL)
+  if (_cfg.otaManifestUrl.length() == 0) _cfg.otaManifestUrl = DEFAULT_PORTABLE_OTA_URL;
+#endif
 #ifdef KUMA_PUSH_URL
   if (_cfg.kumaPushUrl.length() == 0) _cfg.kumaPushUrl = KUMA_PUSH_URL;
 #endif

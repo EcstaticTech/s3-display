@@ -16,6 +16,7 @@ class NvsConfigStore {
   const DeviceConfig& get() const { return _cfg; }
   bool hasWifi() const { return _cfg.wifiSsid.length() > 0; }
   bool isWifiSkipped() const { return _cfg.wifiSkip; }
+  const String& otaUrl() const { return _cfg.otaManifestUrl; }
   const String& fsVersion() const { return _cfg.fsVersion; }
 
   bool setWifi(const String& ssid, const String& pass);

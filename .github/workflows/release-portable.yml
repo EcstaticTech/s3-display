@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install PlatformIO & image deps
-        run: pip install --upgrade platformio Pillow
+        run: pip install --upgrade platformio Pillow certifi
 
       - name: Cache PlatformIO packages
         uses: actions/cache@v4
@@ -53,7 +53,7 @@ jobs:
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
           VER="${TAG#v}"
-          PLATFORMIO_BUILD_FLAGS="-DFW_VERSION=\"${VER}\"" pio run -e portable
+          PLATFORMIO_FW_VERSION="${VER}" pio run -e portable
           pio run -e portable -t buildfs
 
       - name: Package artifacts, generate manifests, and run leak check

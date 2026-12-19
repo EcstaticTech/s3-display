@@ -1,5 +1,6 @@
 """Stage profile-specific LittleFS inputs before PlatformIO build tasks."""
 
+import os
 import shutil
 import subprocess
 import sys
@@ -79,6 +80,21 @@ else:
         )
 
 env.Replace(PROJECT_DATA_DIR=str(staged_dir))
+
+# Define string macros OS-agnostically so Windows and Linux sh never strip quotes.
+profile_name = env.GetProjectOption("custom_profile_name", "").strip()
+if not profile_name:
+    profile_name = "portable" if profile == "portable" else "homelab"
+defines = [("FW_PROFILE_NAME", env.StringifyMacro(profile_name))]
+
+fw_version = (
+    os.environ.get("PLATFORMIO_FW_VERSION", "").strip()
+    or env.GetProjectOption("custom_fw_version", "").strip()
+)
+if fw_version:
+    fw_version = fw_version.lstrip("v")
+    defines.append(("FW_VERSION", env.StringifyMacro(fw_version)))
+env.Append(CPPDEFINES=defines)
 
 # Generate flash-resident X.509 root CA bundle header for GitHub HTTPS OTA.
 crt_out_dir = (project_dir / ".pio" / "generated").resolve()

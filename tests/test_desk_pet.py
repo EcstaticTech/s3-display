@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -223,6 +224,14 @@ class DeskPetStagingTests(unittest.TestCase):
         )
         self.assertIn("--no-title-sync", command)
         self.assertIn("pio run -t uploadfs", message)
+
+    def test_python_executable_falls_back_to_sys_executable_without_venv(self):
+        from companion.desk_pet import _python_executable
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            resolved = _python_executable(root)
+            self.assertEqual(resolved, Path(sys.executable))
 
 
 class PlatformIOActionTests(unittest.TestCase):

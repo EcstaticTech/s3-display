@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 from dataclasses import dataclass
@@ -286,10 +287,20 @@ class DeskPetState:
 
 
 def _python_executable(project_root: Path) -> Path:
-    python = project_root / ".venv" / "Scripts" / "python.exe"
-    if not python.is_file():
-        raise FileNotFoundError(f"Project virtualenv Python was not found: {python}")
-    return python
+    candidates = (
+        project_root / ".venv" / "Scripts" / "python.exe",
+        project_root / ".venv" / "bin" / "python",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    if sys.executable:
+        fallback = Path(sys.executable)
+        if fallback.is_file():
+            return fallback
+    raise FileNotFoundError(
+        f"No Python interpreter found in {project_root / '.venv'} or sys.executable"
+    )
 
 
 def _render_to_directory(

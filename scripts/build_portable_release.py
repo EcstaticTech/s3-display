@@ -237,6 +237,8 @@ def package_companion(out_dir: Path, *, tag: str) -> Path:
         shutil.rmtree(dist_root)
 
     sep = ";" if os.name == "nt" else ":"
+    seed_deck = (PROJECT_ROOT / "decks" / "portable-seed.json").resolve()
+    entry_script = (PROJECT_ROOT / "companion" / "tray_app.py").resolve()
     cmd = [
         sys.executable,
         "-m",
@@ -248,14 +250,14 @@ def package_companion(out_dir: Path, *, tag: str) -> Path:
         "--name",
         "ronlab-display-companion",
         "--workpath",
-        str(build_root),
+        str(build_root.resolve()),
         "--specpath",
-        str(build_root),
+        str(build_root.resolve()),
         "--distpath",
-        str(dist_root),
+        str(dist_root.resolve()),
         "--add-data",
-        f"{PROJECT_ROOT / 'decks' / 'portable-seed.json'}{sep}decks",
-        str(PROJECT_ROOT / "companion" / "tray_app.py"),
+        f"{seed_deck}{sep}decks",
+        str(entry_script),
     ]
     print("Running PyInstaller:", " ".join(cmd))
     subprocess.check_call(cmd, cwd=str(PROJECT_ROOT))

@@ -95,15 +95,19 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist/companion-release | Out-Null
+          $seedDeck = (Resolve-Path "decks/portable-seed.json").Path
+          $entryScript = (Resolve-Path "companion/tray_app.py").Path
+          $workDir = Join-Path $PWD "build/companion-pyinstaller"
+          $distDir = Join-Path $PWD "dist/companion-dist"
           python -m PyInstaller --noconfirm --clean --onefile --windowed `
             --name ronlab-display-companion `
-            --workpath build/companion-pyinstaller `
-            --specpath build/companion-pyinstaller `
-            --distpath dist/companion-dist `
-            --add-data "decks/portable-seed.json;decks" `
-            companion/tray_app.py
+            --workpath "$workDir" `
+            --specpath "$workDir" `
+            --distpath "$distDir" `
+            --add-data "$seedDeck;decks" `
+            "$entryScript"
           Compress-Archive -Force `
-            -Path "dist/companion-dist/ronlab-display-companion.exe", "decks/portable-seed.json", "README.md" `
+            -Path "$distDir/ronlab-display-companion.exe", "$seedDeck", "README.md" `
             -DestinationPath "dist/companion-release/ronlab-display-companion-win64.zip"
 
       - name: Upload companion artifact

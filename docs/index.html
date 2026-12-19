@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ronlab-display — Portable Desk Display</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./">ronlab<span>-display</span></a>
+      <nav class="links">
+        <a class="active" href="./">Home</a>
+        <a href="./setup/">Setup</a>
+        <a href="./flash/">Web Flasher</a>
+        <a href="https://github.com/EcstaticTech/ronlab-display">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Portable Desk Display</h1>
+      <p class="lead">
+        Compact firmware for the LILYGO T-Display-S3 (non-touch, 16&nbsp;MB Flash / 8&nbsp;MB PSRAM)
+        with a desk pet, clock, weather gauge, and optional Windows system-tray telemetry.
+      </p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Quick Setup Guide</h3>
+          <p>Scanned the NFC sticker on your display? Start here for power, Wi-Fi or USB-only mode, button controls, and the Windows tray app.</p>
+          <a class="btn" href="./setup/">Open Setup Guide</a>
+        </div>
+        <div class="card">
+          <h3>Browser Web Flasher</h3>
+          <p>Install or update the latest <code>portable</code> firmware and LittleFS assets straight from Chrome or Edge over USB-C.</p>
+          <a class="btn secondary" href="./flash/">Open Web Flasher</a>
+        </div>
+      </div>
+
+      <h2>Latest Release Downloads</h2>
+      <p class="lead" style="font-size:0.94rem;margin-bottom:0.6rem;">
+        Grab the latest <code>portable</code> build artifacts directly from GitHub Releases (no homelab config or secrets included).
+      </p>
+      <ul class="download-list">
+        <li>
+          <span>All release assets &amp; checksums</span>
+          <a href="https://github.com/EcstaticTech/ronlab-display/releases/latest">releases/latest &rarr;</a>
+        </li>
+        <li>
+          <span>Windows companion tray bundle</span>
+          <a href="https://github.com/EcstaticTech/ronlab-display/releases/latest">ronlab-display-companion-win64.zip</a>
+        </li>
+        <li>
+          <span>OTA manifest JSON</span>
+          <a href="https://github.com/EcstaticTech/ronlab-display/releases/latest/download/ota-manifest.json">ota-manifest.json</a>
+        </li>
+      </ul>
+
+      <div class="note">
+        <strong>Hardware:</strong> LILYGO T-Display-S3 (ESP32-S3R8, 170&times;320 ST7789V LCD, USB-C CDC at 115200 baud).
+      </div>
+    </main>
+
+    <footer>
+      <span>ronlab-display &middot; Apache 2.0</span>
+      <span><a href="https://github.com/EcstaticTech/ronlab-display/releases">All Releases</a></span>
+    </footer>
+  </div>
+</body>
+</html>

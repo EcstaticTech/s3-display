@@ -1,0 +1,17 @@
+{
+  "sunny-buddy": {
+    "pet": "buddy",
+    "backdrop": "plains",
+    "title": "Buddy"
+  },
+  "beach-buddy": {
+    "pet": "buddy",
+    "backdrop": "beach",
+    "title": "Buddy"
+  },
+  "midnight-cat": {
+    "pet": "cat",
+    "backdrop": "night",
+    "title": "Shadow"
+  }
+}

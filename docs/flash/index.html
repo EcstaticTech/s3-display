@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Flasher — ronlab-display</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="../">ronlab<span>-display</span></a>
+      <nav class="links">
+        <a href="../">Home</a>
+        <a href="../setup/">Setup</a>
+        <a class="active" href="./">Web Flasher</a>
+        <a href="https://github.com/EcstaticTech/ronlab-display">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Browser Web Flasher</h1>
+      <p class="lead">
+        Flash the <code>portable</code> build (bootloader, partition table, firmware, and LittleFS assets) directly from Chrome or Edge using WebSerial.
+      </p>
+
+      <div class="flash-box">
+        <esp-web-install-button manifest="./manifest.json">
+          <button slot="activate" class="btn">Connect &amp; Flash</button>
+          <span slot="unsupported">Your browser does not support WebSerial. Open this page in desktop Chrome or Microsoft Edge.</span>
+          <span slot="not-allowed">WebSerial requires HTTPS (or localhost).</span>
+        </esp-web-install-button>
+        <p>Select the ESP32-S3 USB JTAG/serial debug unit when prompted.</p>
+      </div>
+
+      <h2>Before You Click Flash</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Close Serial Monitors &amp; Tray App</h3>
+            <p>Quit the Windows companion tray app, PlatformIO serial monitor, or anything else holding the COM port.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Use Desktop Chrome or Edge</h3>
+            <p>WebSerial is supported on desktop Chromium browsers (Chrome, Edge, Brave). Mobile browsers and Firefox cannot flash over USB.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Bootloader Mode (If Connection Fails)</h3>
+            <p>Hold <code>GPIO0</code>, tap the side <code>RST</code> button, release <code>GPIO0</code>, and click <strong>Connect &amp; Flash</strong> again.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Flash Offsets (<code>default_16MB.csv</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Offset</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>bootloader.bin</code></td><td><code>0x0000</code></td><td>ESP32-S3 second-stage bootloader</td></tr>
+            <tr><td><code>partitions.bin</code></td><td><code>0x8000</code></td><td>16&nbsp;MB OTA + LittleFS partition table</td></tr>
+            <tr><td><code>boot_app0.bin</code></td><td><code>0xE000</code></td><td><code>otadata</code> initial boot selector</td></tr>
+            <tr><td><code>firmware.bin</code></td><td><code>0x10000</code></td><td><code>app0</code> portable firmware</td></tr>
+            <tr><td><code>littlefs.bin</code></td><td><code>0xC90000</code></td><td><code>spiffs</code>/LittleFS deck &amp; pet assets (3.5&nbsp;MB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Done flashing? Continue to the <a href="../setup/">3-Step Setup Guide &rarr;</a></p>
+    </main>
+
+    <footer>
+      <span>ronlab-display &middot; ESP Web Tools</span>
+      <span><a href="https://github.com/EcstaticTech/ronlab-display/releases/latest">Latest Release</a></span>
+    </footer>
+  </div>
+</body>
+</html>

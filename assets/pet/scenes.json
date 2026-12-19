@@ -1,0 +1,7 @@
+[
+  {"version":1,"id":"dusk-solid","pattern":"solid","colors":{"sky":"#53627A","horizon":"#D08A72","ground":"#263448","accent":"#FFD09B"}},
+  {"version":1,"id":"sunset-dither","pattern":"dither_grad","colors":{"sky":"#27254B","horizon":"#F29B78","ground":"#4A334F","accent":"#FFE0A0"}},
+  {"version":1,"id":"green-hills","pattern":"hills","colors":{"sky":"#8DD8E8","horizon":"#D5E9B4","ground":"#34794C","accent":"#6BAE72"},"seed":23},
+  {"version":1,"id":"deep-starfield","pattern":"starfield","colors":{"sky":"#10172D","horizon":"#212E4D","ground":"#182238","accent":"#FFE09A"},"seed":42},
+  {"version":1,"id":"slate-checker","pattern":"checker","colors":{"sky":"#687789","horizon":"#AEB9C7","ground":"#283647","accent":"#F1C27B"},"cell_size":16}
+]

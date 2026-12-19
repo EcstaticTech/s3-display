@@ -1,0 +1,61 @@
+{
+  "default_card": "desk-pet",
+  "cards": [
+    {
+      "id": "desk-pet",
+      "schema": 1,
+      "template": "pet",
+      "title": "Buddy",
+      "refresh_sec": 0,
+      "source": { "type": "local" },
+      "pet": {
+        "backdrop": "/pet/bg.bin",
+        "sprite": "/pet/sprite.bin",
+        "frame_w": 48,
+        "frame_h": 48,
+        "fps": 6,
+        "show_clock": true
+      }
+    },
+    {
+      "schema": 1,
+      "id": "sysmon",
+      "template": "key-value",
+      "title": "Portable Starter",
+      "refresh_sec": 2,
+      "source": { "type": "serial" },
+      "preview": {
+        "items": [
+          { "k": "CPU Load", "v": "--" },
+          { "k": "RAM Used", "v": "--" },
+          { "k": "GPU Load", "v": "N/A" },
+          { "k": "GPU Temp", "v": "N/A" }
+        ]
+      }
+    },
+    {
+      "schema": 1,
+      "id": "weather",
+      "template": "gauge",
+      "title": "Weather",
+      "refresh_sec": 900,
+      "source": {
+        "type": "http_get",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=39.83&longitude=-98.58&current=temperature_2m&hourly=precipitation_probability&daily=temperature_2m_min,temperature_2m_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=1&forecast_hours=1"
+      },
+      "mapping": {
+        "value": "current.temperature_2m",
+        "unit": "F",
+        "sub1": "hourly.precipitation_probability[0]",
+        "sub1_label": "Precip",
+        "sub1_unit": "%",
+        "sub2_low": "daily.temperature_2m_min[0]",
+        "sub2_high": "daily.temperature_2m_max[0]",
+        "sub2_label": "Low-High",
+        "sub2_unit": "F",
+        "min": -20,
+        "max": 120
+      }
+    }
+  ]
+}

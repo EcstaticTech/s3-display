@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup Guide — ronlab-display</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="../">ronlab<span>-display</span></a>
+      <nav class="links">
+        <a href="../">Home</a>
+        <a class="active" href="./">Setup</a>
+        <a href="../flash/">Web Flasher</a>
+        <a href="https://github.com/EcstaticTech/ronlab-display">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>3-Step Quick Setup</h1>
+      <p class="lead">Get your LILYGO T-Display-S3 running in under two minutes — with Wi-Fi or completely offline over USB.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Plug in USB-C Power</h3>
+            <p>Connect the display to your PC (for live telemetry + power) or any 5&nbsp;V USB-C charger. On first boot you will see the <strong>Wi-Fi Setup</strong> countdown screen.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Choose Wi-Fi Portal or USB-Only Mode</h3>
+            <p>
+              <strong>Option A — Wi-Fi:</strong> Short-press <code>GPIO14</code> (or wait for the countdown) to open the captive portal. Join the <code>ronlab-display-setup</code> Wi-Fi network, visit <code>http://192.168.4.1</code>, and save your Wi-Fi credentials.<br>
+              <strong>Option B — USB-only (no Wi-Fi):</strong> Hold <code>GPIO14</code> during the boot screen to skip Wi-Fi and persist USB-only mode.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Install the Windows Companion (Optional)</h3>
+            <p>
+              Download <code>ronlab-display-companion-win64.zip</code> from the
+              <a href="https://github.com/EcstaticTech/ronlab-display/releases/latest">latest release</a>,
+              extract it, and run <code>ronlab-display-companion.exe</code>. It sits in the system tray, auto-syncs the clock, streams CPU/RAM telemetry over USB, and lets you toggle <em>Launch with Windows</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Button Cheatsheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Button</th>
+              <th>Gesture</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GPIO14</code> (top/user)</td>
+              <td>Short press</td>
+              <td>Cycle to the next card</td>
+            </tr>
+            <tr>
+              <td><code>GPIO14</code> (top/user)</td>
+              <td>Long press</td>
+              <td>Pet burst on Desk Pet card; otherwise toggle screen sleep</td>
+            </tr>
+            <tr>
+              <td><code>GPIO0</code> (boot)</td>
+              <td>Short press</td>
+              <td>Refresh active HTTP feed (or run card action)</td>
+            </tr>
+            <tr>
+              <td><code>GPIO0</code> (boot)</td>
+              <td>Double click</td>
+              <td>Pin / unpin the current card</td>
+            </tr>
+            <tr>
+              <td><code>GPIO0</code> (boot)</td>
+              <td>Long press</td>
+              <td>Check for OTA firmware update</td>
+            </tr>
+            <tr>
+              <td><code>GPIO0</code> (boot)</td>
+              <td>Hold 4 sec</td>
+              <td>Reboot into <code>ronlab-display-setup</code> Wi-Fi portal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note warn">
+        <strong>Recovery:</strong> <code>GPIO0</code> is an ESP32-S3 strapping pin. To enter ROM bootloader mode manually, hold <code>GPIO0</code>, tap the side <code>RST</code> button, then release <code>GPIO0</code>.
+      </div>
+
+      <p style="margin-top:1.25rem;">
+        Need to re-flash firmware? Use the <a href="../flash/">Browser Web Flasher &rarr;</a>
+      </p>
+    </main>
+
+    <footer>
+      <span>ronlab-display &middot; Portable Quickstart</span>
+      <span><a href="../">Back to Overview</a></span>
+    </footer>
+  </div>
+</body>
+</html>

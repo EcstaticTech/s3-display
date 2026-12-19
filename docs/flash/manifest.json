@@ -1,0 +1,33 @@
+{
+  "name": "ronlab-display (portable)",
+  "version": "0.2.1",
+  "home_assistant_domain": "ronlab_display",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "https://github.com/EcstaticTech/ronlab-display/releases/download/v0.2.1/bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "https://github.com/EcstaticTech/ronlab-display/releases/download/v0.2.1/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "https://github.com/EcstaticTech/ronlab-display/releases/download/v0.2.1/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "https://github.com/EcstaticTech/ronlab-display/releases/download/v0.2.1/ronlab-display-portable-fw-v0.2.1.bin",
+          "offset": 65536
+        },
+        {
+          "path": "https://github.com/EcstaticTech/ronlab-display/releases/download/v0.2.1/ronlab-display-portable-fs-v0.2.1.bin",
+          "offset": 13172736
+        }
+      ]
+    }
+  ]
+}
